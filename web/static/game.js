@@ -683,7 +683,7 @@ function gameTheme(button) { _gmOpenThemeSheet(button.dataset.arg, button); }
 function gmOpenRelated(ref, agreed) {
   _gmRelated = { ref, agreed };
   const overlay = document.getElementById('gm-theme-overlay');
-  const card = (role, icon, label, theme) => `<button type="button" class="gm-rel-card gm-rel-card--${role}" data-click="gameRelatedTheme" data-arg="${role}">
+  const card = (role, icon, label, theme) => `<button type="button" class="gm-rel-card gm-rel-card--${role}" data-click="gameRelatedTheme" data-arg="${_esc(role)}">
       <span class="gm-rel-label">${pfIcon(icon)}${label}</span>
       <b>${pfEsc(theme.title)}</b>
       <span class="gm-rel-who">${pfAvatar(theme.candidate.photo_url, theme.candidate.name)}${pfEsc(theme.candidate.name)}</span>

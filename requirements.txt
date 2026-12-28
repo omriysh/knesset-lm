@@ -16,7 +16,7 @@ beautifulsoup4
 pdfplumber
 pymupdf
 python-docx
-pywin32          # Windows only — legacy .doc extraction via Word COM
+pywin32; sys_platform == "win32"   # legacy .doc extraction via Word COM
 
 # Name matching
 rapidfuzz

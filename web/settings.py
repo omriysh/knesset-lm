@@ -27,7 +27,7 @@ _MACHINES_DIR = Path(__file__).parent.parent / "machines"
 MACHINE_PATH: Path = Path(
     os.environ.get(
         "KNESSET_MACHINE_PATH",
-        str(_MACHINES_DIR / "knesset_agent.json"),
+        str(_MACHINES_DIR / "plan_execute_agent.json"),
     )
 )
 
