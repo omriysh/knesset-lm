@@ -21,9 +21,9 @@ Two more scripts fill the profile pages:
 
 ## Data package
 
-`knessetlm-data.zip` on the [releases page](https://github.com/omriysh/knesset-lm/releases) has what the site needs to run: `knesset.db`, `knesset_roster/<k>/roster.json` and `candidates/<k>/lists.json`. Unpack it next to the repo folder; the paths inside start at `Data/`.
+`knessetlm-data.zip` on the [releases page](https://github.com/omriysh/knesset-lm/releases) has what the site needs to run: `knesset.db`, `raw_transcriptions/<k>/<committee>/*.json` (the protocol reader opens these files), `knesset_roster/<k>/roster.json` and `candidates/<k>/lists.json`. Unpack it next to the repo folder; the paths inside start at `Data/`.
 
-It has no photos, party logos or ballot images, which have licenses of their own, and no transcript or summary files. The speeches, topics and opinions are in the database.
+It has no photos, party logos or ballot images, which have licenses of their own, and no summary files, whose topics and opinions are in the database.
 
 `scripts/pack_data.py` builds it from an allowlist (`PACKAGE_FILES`), with the machine's folder names removed from the database. Never add logs, sessions or caches to that list: they hold visitor questions.
 

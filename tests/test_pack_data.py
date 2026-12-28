@@ -21,7 +21,10 @@ PRIVATE_OR_LICENSED = [
     "candidates/26/photos/1.jpg", "candidates/26/logos/1.png", "candidates/26/ballots/1.png",
     "candidates/26/logs/lists.json", "knesset_roster/26/photos/1.jpg", "knesset_roster/26/logos/1.png",
     "knesset_roster/old/roster.json", "mk_photos/1.jpg",
+    "raw_transcriptions/25/ועדה/not_meetings/1.json", "raw_transcriptions/25/ועדה/1.doc", "raw_transcriptions/25/1.json",
 ]
+
+TRANSCRIPT = "raw_transcriptions/25/ועדת_הכספים/05_02_2023_1.json"
 
 
 def make_database(path: Path, meetings: int = 1) -> None:
@@ -36,7 +39,7 @@ def make_database(path: Path, meetings: int = 1) -> None:
 @pytest.fixture
 def data_dir(tmp_path):
     data = tmp_path / "Data"
-    for name in [*PRIVATE_OR_LICENSED, "knesset_roster/26/roster.json", "candidates/26/lists.json"]:
+    for name in [*PRIVATE_OR_LICENSED, "knesset_roster/26/roster.json", "candidates/26/lists.json", TRANSCRIPT]:
         path = data / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text("{}", encoding="utf-8")
@@ -50,7 +53,8 @@ def test_only_allowed_files_are_packed(data_dir, tmp_path):
     with zipfile.ZipFile(output) as archive:
         assert archive.testzip() is None
         assert sorted(archive.namelist()) == [
-            "Data/candidates/26/lists.json", "Data/knesset.db", "Data/knesset_roster/26/roster.json"]
+            "Data/candidates/26/lists.json", "Data/knesset.db", "Data/knesset_roster/26/roster.json",
+            f"Data/{TRANSCRIPT}"]
 
 
 @pytest.mark.parametrize("name", PRIVATE_OR_LICENSED)

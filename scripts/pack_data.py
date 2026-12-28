@@ -24,12 +24,14 @@ import sqlite3
 import sys
 import tempfile
 import zipfile
+from collections import Counter
 from pathlib import Path
 
 PACKAGE_FILES = (
     re.compile(r"knesset\.db"),
     re.compile(r"knesset_roster/\d+/roster\.json"),
     re.compile(r"candidates/\d+/lists\.json"),
+    re.compile(r"raw_transcriptions/\d+/[^/]+/[^/]+\.json"),
 )
 DATABASE_FILE = "knesset.db"
 MACHINE_PATH_COLUMNS = ("transcript_path", "summary_path")
@@ -43,7 +45,8 @@ def is_packable(relative_path: str) -> bool:
 def find_package_files(data_dir: Path) -> list[Path]:
     candidates = [data_dir / DATABASE_FILE,
                   *data_dir.glob("knesset_roster/*/roster.json"),
-                  *data_dir.glob("candidates/*/lists.json")]
+                  *data_dir.glob("candidates/*/lists.json"),
+                  *data_dir.glob("raw_transcriptions/*/*/*.json")]
     return sorted(path for path in candidates
                   if path.is_file() and not path.is_symlink()
                   and is_packable(path.relative_to(data_dir).as_posix()))
@@ -95,7 +98,6 @@ def pack(data_dir: Path, output: Path) -> list[str]:
         for path in find_package_files(data_dir):
             name = f"Data/{path.relative_to(data_dir).as_posix()}"
             source = public_database if path == database else path
-            print(f"  {name}  {source.stat().st_size:,} bytes", flush=True)
             archive.write(source, name)
         return archive.namelist()
 
@@ -114,7 +116,9 @@ def main() -> None:
     parser.add_argument("--output", type=Path, required=True, help="The zip to create; must not exist")
     args = parser.parse_args()
 
-    pack(args.data_dir, args.output)
+    names = pack(args.data_dir, args.output)
+    for folder, count in sorted(Counter(name.split("/")[1] for name in names).items()):
+        print(f"  Data/{folder}  {count:,} files")
     size = args.output.stat().st_size
     print(f"{args.output}  {size:,} bytes")
     print(f"sha256  {sha256(args.output)}")

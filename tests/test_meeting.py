@@ -21,6 +21,8 @@ sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
 import pytest
 
+import config
+from utils import meeting
 from utils.meeting import extract_attendance
 
 
@@ -523,3 +525,21 @@ def test_count_header_chunks_ignores_interjections_and_untitled_paragraphs():
     from utils.meeting import count_header_chunks
     assert count_header_chunks([{"speaker": "קריאה", "text": "x"}, {"speaker": "נכחו", "text": "x"}]) == 0
     assert count_header_chunks([{"speaker": "", "text": "x"}, {"speaker": "", "text": "y"}]) == 1
+
+
+# ── Stored file paths ─────────────────────────────────────────────────────────
+
+@pytest.mark.parametrize("absolute", [False, True])
+@pytest.mark.parametrize("folder, column, lookup", [
+    ("raw_transcriptions", "transcript_path", meeting.get_transcript_path_from_id),
+    ("summaries", "summary_path", meeting.get_summary_path_from_id)])
+def test_stored_path_is_found_from_any_working_directory(tmp_path, monkeypatch, folder, column, lookup, absolute):
+    stored = f"Data/{folder}/25/ועדת_הכספים/05_02_2023_1.json"
+    file = tmp_path / stored
+    file.parent.mkdir(parents=True)
+    file.write_text("{}", encoding="utf-8")
+    (tmp_path / "repo").mkdir()
+    monkeypatch.chdir(tmp_path / "repo")
+    monkeypatch.setattr(config, "DATA_DIR", tmp_path / "Data")
+    monkeypatch.setattr(meeting, "_meeting_row", lambda meeting_id: {column: str(file) if absolute else stored})
+    assert lookup("1") == file
