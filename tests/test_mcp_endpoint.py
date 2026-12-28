@@ -225,6 +225,7 @@ def behind_access(real_db, monkeypatch):
     from api.app import app, rate_limiter
     allow_test_client(monkeypatch, local=False)
     trusted_key = new_signing_key()
+    monkeypatch.setattr(config, "MCP_REQUIRE_CLOUDFLARE_ACCESS", True)
     monkeypatch.setattr(config, "CF_ACCESS_TEAM_DOMAIN", TEAM_DOMAIN)
     monkeypatch.setattr(config, "CF_ACCESS_AUDIENCES", (ACCESS_AUDIENCE,))
     monkeypatch.setattr(mcp_server, "cloudflare_access_signing_key", lambda token: trusted_key.public_key())
@@ -269,7 +270,8 @@ class TestCloudflareAccess:
         monkeypatch.setattr(config, "CF_ACCESS_AUDIENCES", ())
         assert mcp.post("tools/list", headers=access_header(access_token(trusted_key))).status_code == 403
 
-    def test_local_peer_with_cloudflare_headers_still_needs_a_token(self, mcp):
+    def test_local_peer_with_cloudflare_headers_still_needs_a_token(self, mcp, monkeypatch):
+        monkeypatch.setattr(config, "MCP_REQUIRE_CLOUDFLARE_ACCESS", True)
         response = mcp.post("tools/list", headers={"CF-Connecting-IP": "1.2.3.4", "Cf-Ray": "abc"})
         assert response.status_code == 403
 

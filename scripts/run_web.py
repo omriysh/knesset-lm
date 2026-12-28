@@ -11,7 +11,7 @@ Usage
 -----
     cd knesset-lm
     python scripts/run_web.py
-    python scripts/run_web.py --machine machines/plan_execute_agent.json
+    python scripts/run_web.py --machine machines/knesset_agent.json   # the older agent
     python scripts/run_web.py --port 5000 --top-k-browse 100
     python scripts/run_web.py --console-log      # also copy console output to Data/logs/console-<date>.log
 
@@ -71,7 +71,7 @@ def main() -> None:
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     ap.add_argument("--machine",     type=Path, default=None,
-                    help="Path to machine JSON (default: machines/knesset_agent.json)")
+                    help="Path to machine JSON (default: machines/plan_execute_agent.json)")
     ap.add_argument("--top-k-browse", dest="top_k_browse", type=int, default=None,
                     help=f"Meetings per reading-tab search (default: {_cfg.TOP_K_BROWSE})")
     ap.add_argument("--port",        type=int, default=5000,

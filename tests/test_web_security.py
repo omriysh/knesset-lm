@@ -142,9 +142,14 @@ class TestStaticFiles:
 
 class TestHelpPrompts:
     def test_help_shows_the_prompts_that_built_the_site_data(self, web):
+        from subjects import prompts as subject_prompts
         from summarization import prompts
         shown = [prompt["text"] for prompt in web.client.get("/api/help/prompts").json()]
-        assert shown == [prompts.SYSTEM_PROMPT_TOPICS, prompts.SYSTEM_PROMPT_OPINIONS, prompts.SYSTEM_PROMPT_MK_THEMES]
+        assert shown == [
+            prompts.SYSTEM_PROMPT_TOPICS, prompts.SYSTEM_PROMPT_OPINIONS, prompts.SYSTEM_PROMPT_MK_THEMES,
+            subject_prompts.SHARD_SYSTEM_PROMPT, subject_prompts.MERGE_SYSTEM_PROMPT, subject_prompts.VERIFY_SYSTEM_PROMPT,
+            subject_prompts.REPAIR_SYSTEM_PROMPT, subject_prompts.CONSOLIDATE_SYSTEM_PROMPT,
+            subject_prompts.ASSIGN_SYSTEM_PROMPT, subject_prompts.APPROACHES_SYSTEM_PROMPT]
 
 
 class TestBodyLimit:

@@ -126,7 +126,7 @@ function _pfsRenderSwipes(themes, votes, via, name) {
   const pct = pfPct(agreed, decided);
   const verdict = !decided ? 'עוד לא החלטתם' : pct >= 60 ? 'יש ביניכם כימיה' : pct >= 40 ? 'יש על מה לדבר' : 'כנראה שלא תתחברו';
   const look = { [GAME_VOTE_YES]: ['favorite', 'pfs-swipe--yes', 'הסכמתם'], [GAME_VOTE_NO]: ['heart_broken', 'pfs-swipe--no', 'לא הסכמתם'], [GAME_VOTE_UNSURE]: ['close', 'pfs-swipe--unsure', 'לא בטוחים'] };
-  const viaRow = (match, i) => `<button class="pfs-swipe pfs-swipe--via pfs-swipe--via-${match.agreed ? 'yes' : 'no'}" type="button" data-click="profilesViaMatch" data-arg="${i}">${pfIcon(match.agreed ? 'favorite' : 'heart_broken')}<span><b>${pfEsc(match.title)}</b><small>${match.agreed ? 'הסכמתם' : 'לא הסכמתם'} עם הגישה${match.via_approach ? `: ${pfEsc(match.via_approach)}` : ''}</small></span></button>`;
+  const viaRow = (match, i) => `<button class="pfs-swipe pfs-swipe--via pfs-swipe--via-${match.agreed ? 'yes' : 'no'}" type="button" data-click="profilesViaMatch" data-arg="${pfEsc(i)}">${pfIcon(match.agreed ? 'favorite' : 'heart_broken')}<span><b>${pfEsc(match.title)}</b><small>${match.agreed ? 'הסכמתם' : 'לא הסכמתם'} עם הגישה${match.via_approach ? `: ${pfEsc(match.via_approach)}` : ''}</small></span></button>`;
   _pfsSwipeRows = {
     direct: swiped.map(({ theme, vote }) => `<button class="pfs-swipe ${look[vote][1]}" type="button" data-click="profilesThemeSheet" data-arg="${_esc(theme.id)}">${pfIcon(look[vote][0])}<span><b>${pfEsc(theme.title)}</b><small>${look[vote][2]}</small></span></button>`),
     via: via.map(viaRow),

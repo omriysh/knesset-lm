@@ -1,0 +1,5 @@
+-r requirements.txt
+
+pytest
+flask            # devtools/designer
+playwright       # scripts/build_candidate_lists.py scrape
