@@ -26,7 +26,7 @@ python scripts/run_web.py
 
 Then open http://localhost:5000.
 
-The database (`Data/knesset.db`) is not in the repo. Without it the tests that need it are skipped and most pages have no content. [docs/data-pipeline.md](docs/data-pipeline.md) explains how to build it; the summarization steps need a Google API key.
+The database (`Data/knesset.db`) is not in the repo. Without it the tests that need it are skipped and most pages have no content. To get it, download `knessetlm-data.zip` from the [releases page](https://github.com/omriysh/knesset-lm/releases) and unpack it in the outer `KnessetLM/` folder, so that `Data/` sits next to `knesset-lm/`. Unpacked it takes about 4.5 GB. [docs/data-pipeline.md](docs/data-pipeline.md#data-package) says what is in it and how to build the data yourself.
 
 ## Find your way around
 

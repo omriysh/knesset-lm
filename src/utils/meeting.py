@@ -9,6 +9,8 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
+import config
+
 
 # ── extract_attendance() full_text parsing ───────────────────────────────────
 #
@@ -320,12 +322,17 @@ def _meeting_row(meeting_id: str) -> dict | None:
         return None
 
 
+def _stored_path(path: str) -> Path:
+    """The database of the public data package has paths that start at Data/ (scripts/pack_data.py)."""
+    return config.DATA_DIR.parent / path
+
+
 def get_summary_path_from_id(meeting_id: str) -> Path | None:
     """Summary JSON path for a meeting_id: knesset.db first, then a glob over Data/summaries."""
     from summarization.summary_io import find_summary_path
     row = _meeting_row(meeting_id)
-    if row and row.get("summary_path") and Path(row["summary_path"]).exists():
-        return Path(row["summary_path"])
+    if row and row.get("summary_path") and (path := _stored_path(row["summary_path"])).exists():
+        return path
     return find_summary_path(str(meeting_id))
 
 
@@ -333,8 +340,8 @@ def get_transcript_path_from_id(meeting_id: str) -> Path | None:
     """Raw transcript JSON path for a meeting_id: knesset.db first, then derived from the summary path."""
     from summarization.summary_io import transcript_path_for_summary
     row = _meeting_row(meeting_id)
-    if row and row.get("transcript_path") and Path(row["transcript_path"]).exists():
-        return Path(row["transcript_path"])
+    if row and row.get("transcript_path") and (path := _stored_path(row["transcript_path"])).exists():
+        return path
     summary = get_summary_path_from_id(meeting_id)
     if summary is None:
         return None
